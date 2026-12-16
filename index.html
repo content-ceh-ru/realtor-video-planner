@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор контент-плана для риелтора на 30 видео — Контент-цех</title>
+<meta name="description" content="Введите данные квартиры, дома или помещения и получите 30 сценариев коротких видео для риелтора. Текст для ИИ-аватара, план съёмки и призыв к действию. Бесплатно, без регистрации.">
+<meta name="theme-color" content="#f4f5f0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b8f000'/%3E%3Cpath d='M9 6v20l17-10Z' fill='%231a1b1e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="templates.js" defer></script>
+<script src="planner.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="https://content-ceh.ru/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=realtor_video_planner&amp;utm_content=logo" target="_blank" rel="noopener noreferrer">
+   <svg aria-hidden="true" viewBox="0 0 34 28" width="34" height="28"><path d="m1 3 9 5v12l-9 5zM12 3l9 5v12l-9 5z"/><path fill="#9ccc00" d="M23 3v22l11-11Z"/></svg>Контент-цех</a>
+  <a class="service" href="https://content-ceh.ru/kontent-zavod-dlya-rieltorov?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=realtor_video_planner&amp;utm_content=service" target="_blank" rel="noopener noreferrer">Видео с ИИ-аватаром <span aria-hidden="true">↗</span></a>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <div><div class="eyebrow">Генератор для риелторов</div>
+  <h1>Один объект. <span>30 видео</span></h1>
+  <p>Соберите контент-план с текстами для озвучки, подсказками для съёмки и приглашениями на показ.</p></div>
+  <svg class="plan" aria-hidden="true" viewBox="0 0 282 145" fill="none" stroke="#202124" stroke-width="1.5" stroke-linejoin="round">
+   <g transform="translate(0 3)">
+   <path d="m18 87 126-63 115 57-126 63z" fill="#e6e8e1" stroke="none"/>
+   <path d="m22 78 122-61 110 55-122 61z" fill="white"/>
+   <path d="m22 78 122-61 110 55v-14L144 3 22 64z" fill="#fff"/>
+   <path d="M144 3v14m-34 39 32 16 37-19-32-16z" fill="#f4f5f0"/>
+   <path d="m77 102 48-24 47 24-48 24z" fill="#b8f000" stroke="none"/>
+   <path d="m22 64 47 24v14L22 78zm47 24 36-18v14l-36 18zM98 26l20 10v14L98 40zm36 18 28 14v14l-28-14zm28 14 42-21v14l-42 21z" fill="white"/>
+   <path d="m175 84 42-21 23 11-42 21z" fill="#f0f1ec"/>
+   <path d="m175 84 42-21v-5l-42 21zm0-5 23 11 42-21-23-11z" fill="#fff"/>
+   <path d="m43 76 25-12 10 5-25 12zM67 82l11-6m-26-6 8 4m60 17 19 9-19 9z"/>
+   <path d="m90 98 35-17m34 31 47-23m-62-9 18 9v14l-18-9z" fill="white"/>
+   <path d="m203 94 51-25v14l-51 25zm-70 26 45-22v14l-45 22z" fill="#fff"/>
+   <path stroke-dasharray="3 3" stroke="#9a9dac" d="m10 49 88-44m96 121 74-37M27 99l63 32"/>
+   <path d="m4 46 12 6m76-50 12 6m85 115 11 6m62-43 11 6" stroke="#9a9dac"/>
+   <path d="M236 4a14 14 0 0 0-14 14c0 9 14 25 14 25s14-16 14-25a14 14 0 0 0-14-14Z" fill="#b8f000"/><circle cx="236" cy="18" r="5" fill="white"/>
+   </g>
+  </svg>
+</section>
+<noscript>Чтобы создать контент-план, включите JavaScript в браузере.</noscript>
+<div class="layout">
+  <aside>
+    <form id="brief" class="panel" autocomplete="off">
+      <div class="line"><h2>Ваш объект</h2><button type="button" id="clear" class="link">Очистить</button></div>
+      <div class="fields">
+        <label class="full">Тип объекта<select name="type" id="type"><option>Квартира</option><option>Новостройка</option><option>Дом</option><option>Студия</option><option>Апартаменты</option><option>Коммерческое помещение</option></select></label>
+        <label>Город <b>*</b><input id="city" name="city" required maxlength="60" placeholder="Казань"></label>
+        <label>Район<input name="district" maxlength="65" placeholder="Вахитовский"></label>
+        <label>Площадь, м²<input name="area" maxlength="10" inputmode="decimal" placeholder="58,5"></label>
+        <label>Цена, ₽<input name="price" inputmode="numeric" maxlength="19" placeholder="12 000 000"></label>
+        <label class="full">Для кого снимаем<select name="audience" id="audience"><option>Семья с детьми</option><option>Покупатель первого жилья</option><option>Инвестор</option><option>Покупатель для себя</option><option>Предприниматель</option></select></label>
+        <label class="full">Особенность объекта<input name="feature" maxlength="100" placeholder="Например, окна выходят во двор"></label>
+      </div>
+      <button class="primary" type="submit">Составить план <span aria-hidden="true">→</span></button>
+      <p class="note">* Достаточно указать город. Параметры остаются в вашем браузере.</p>
+    </form>
+    <div class="help"><strong>Перед съёмкой</strong><p>Сверьте факты с собственником. Замените типовые реплики своими и проверьте, что можете выполнить обещание в конце ролика.</p></div>
+  </aside>
+  <section class="results" id="results" aria-labelledby="heading" tabindex="-1">
+    <div class="line toolbar"><h2 id="heading">Пример плана</h2>
+     <div class="actions">
+       <button type="button" id="csv" class="small"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M10 1v12m-5-5 5 5 5-5M2 13v4h16v-4"/></svg>Скачать CSV</button>
+       <button type="button" id="print" class="small" title="Печать или сохранение в PDF">Печать / PDF</button>
+     </div>
+    </div>
+    <p id="summary"></p>
+    <div class="filters" id="filters" role="group" aria-label="Фильтр по рубрике"></div>
+    <div id="list"></div>
+    <div class="bottom"><a href="#brief">К параметрам объекта ↑</a></div>
+  </section>
+</div>
+</main>
+<footer class="wrap line"><span>Контент-цех · Инструменты для риелторов</span><a href="https://github.com/content-ceh-ru/realtor-video-planner" rel="noopener noreferrer" target="_blank">Исходный код на GitHub ↗</a></footer>
+<div id="status" role="status" aria-live="polite"></div>
+</body></html>
