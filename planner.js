@@ -14,6 +14,34 @@ const example = {
   area: '58,5', price: '12 000 000', audience: 'Семья с детьми', feature: 'Окна во двор'
 }
 let videos = [], isExample = true, current, toastTimer, printState
+// Only count fixed actions on the hosted planner. No form values or user IDs.
+const logTest = location.hash === '#log-test'
+const logActions = new Set(['view','first','repeat','copy','csv','print','demo_copy','demo_csv','demo_print'])
+function logAction(action) {
+  if (location.origin !== 'https://content-ceh-ru.github.io' ||
+      !/^\/realtor-video-planner\/(index\.html)?$/.test(location.pathname) ||
+      !logActions.has(action)) return
+  try {
+    const event = (logTest ? 'test_' : '') + action
+    fetch('https://sales.content-ceh.ru/realtor-planner/event?event=' + event, {
+      method:'POST', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error', keepalive:true
+    }).catch(()=>{})
+  } catch { /* The planner also works offline. */ }
+}
+let samplePlan, lastPlan, countedInTab = false
+const samePlan = (a,b) => !!b && Object.keys(a).every(key=>a[key]===b[key])
+const outputAction = action => samePlan(current,samplePlan) ? 'demo_' + action : action
+function logPlan(p) {
+  if (samePlan(p,samplePlan) || samePlan(p,lastPlan)) return
+  lastPlan = p
+  const key = logTest ? 'realtor-planner:test' : 'realtor-planner:used'
+  try {
+    countedInTab = countedInTab || sessionStorage.getItem(key) === '1'
+    sessionStorage.setItem(key,'1')
+  } catch { /* In-memory fallback when session storage is disabled. */ }
+  logAction(countedInTab ? 'repeat' : 'first')
+  countedInTab = true
+}
 const statusText = message => {
   clearTimeout(toastTimer)
   get('status').textContent = message
@@ -21,6 +49,7 @@ const statusText = message => {
 }
 const speech = v => [v.hook, v.script, v.cta].join('\n\n')
 async function copySpeech(v, button) {
+  const action = outputAction('copy')
   const value = speech(v)
   try {
     await navigator.clipboard.writeText(value)
@@ -43,6 +72,7 @@ async function copySpeech(v, button) {
     }
     button.focus({preventScroll: true})
   }
+  logAction(action)
   statusText('Текст для озвучки скопирован')
 }
 function renderVideo(v,i) {
@@ -118,6 +148,7 @@ function demo() {
   get('clear').textContent='Очистить'
   const p=readBrief()
   render(p,true)
+  samplePlan = p
 }
 form.addEventListener('input',event=>{
   event.target.setCustomValidity('')
@@ -139,6 +170,7 @@ form.addEventListener('submit',e=>{
   const p=readBrief()
   if (!p) return
   render(p,false)
+  logPlan(p)
   get('results').focus({preventScroll:true})
   get('results').scrollIntoView({block:'start'})
   statusText('Готово · 30 сценариев по вашему объекту')
@@ -160,6 +192,7 @@ get('csv').addEventListener('click',()=>{
   a.download=(isExample?'primer-':'')+'kontent-plan-30-video.csv'
   document.body.append(a)
   a.click()
+  logAction(outputAction('csv'))
   a.remove()
   setTimeout(()=>URL.revokeObjectURL(url),60000)
 })
@@ -174,7 +207,11 @@ function afterPrint(){
 }
 window.addEventListener('beforeprint',beforePrint)
 window.addEventListener('afterprint',afterPrint)
-get('print').addEventListener('click',()=>window.print())
+get('print').addEventListener('click',()=>{
+  logAction(outputAction('print'))
+  window.print()
+})
 demo()
 form.reset()
 get('clear').textContent='Заполнить пример'
+logAction('view')
